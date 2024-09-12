@@ -1,0 +1,44 @@
+manifest version=1.0 type=device
+    hal format=hidl
+        namecom.fingerprints.extensionname
+        transporthwbindertransport
+        version1.0version
+        interface
+            nameIFingerprintAuthenticatorname
+            instancedefaultinstance
+        interface
+        interface
+            nameIFingerprintCalibrationname
+            instancedefaultinstance
+        interface
+        interface
+            nameIFingerprintEngineeringname
+            instancedefaultinstance
+        interface
+        interface
+            nameIFingerprintNavigationname
+            instancedefaultinstance
+        interface
+        interface
+            nameIFingerprintRecalibrationname
+            instancedefaultinstance
+        interface
+        interface
+            nameIFingerprintSenseTouchname
+            instancedefaultinstance
+        interface
+        interface
+            nameIFingerprintSensorTestname
+            instancedefaultinstance
+        interface
+    hal
+    hal format=hidl
+        namevendor.lineage.touchname
+        transporthwbindertransport
+        version1.0version
+        interface
+            nameIKeyDisablername
+            instancedefaultinstance
+        interface
+    hal
+manifest
