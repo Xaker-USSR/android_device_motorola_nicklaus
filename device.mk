@@ -14,8 +14,6 @@
 # limitations under the License.
 #
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core.mk)
-# $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 
 # Inherit from the common Open Source product configuration
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
@@ -39,17 +37,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     lights.mt6737m
 
-# Power
-PRODUCT_PACKAGES += \
-    power.mt6737m
-
 # Audio
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,${LOCAL_PATH}/configs/audio,system/vendor/etc)
 
 # Bluetooth
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,${LOCAL_PATH}/configs/bluetooth,system/etc/bluetooth)
+    $(LOCAL_PATH)/configs/bluetooth/bt_stack.conf.debug:system/etc/bluetooth/bt_stack.conf.debug \
+    $(LOCAL_PATH)/configs/bluetooth/bt_stack.conf.sqc:system/etc/bluetooth/bt_stack.conf.sqc
 
 # Fingerprint
 PRODUCT_PACKAGES += \
@@ -78,8 +73,7 @@ PRODUCT_COPY_FILES += \
 
 # Misc
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,${LOCAL_PATH}/configs/misc,system/vendor/etc) \
-    $(LOCAL_PATH)/configs/misc/clatd.conf:system/etc/clatd.conf
+    $(call find-copy-subdir-files,*,${LOCAL_PATH}/configs/misc,system/vendor/etc)
 
 # Vulkan
 PRODUCT_COPY_FILES += \
@@ -114,3 +108,18 @@ $(call inherit-product, device/mediatek/common/common.mk)
 # Vendor
 $(call inherit-product, vendor/motorola/nicklaus/nicklaus-vendor.mk)
 
+
+# Boot ramdisk: fstab and sbin symlink handled via build, but ensure fstab present
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/fstab.mt6735:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6735
+
+# Device init rc files for second-stage init
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/init.mt6735.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.mt6735.rc \
+    $(LOCAL_PATH)/rootdir/init.project.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.project.rc \
+    $(LOCAL_PATH)/rootdir/init.modem.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.modem.rc \
+    $(LOCAL_PATH)/rootdir/init.mt6735.usb.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.mt6735.usb.rc \
+    $(LOCAL_PATH)/rootdir/init.mt6735.power.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.mt6735.power.rc \
+    $(LOCAL_PATH)/rootdir/init.connectivity.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.connectivity.rc \
+    $(LOCAL_PATH)/rootdir/init.microtrust.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.microtrust.rc \
+    $(LOCAL_PATH)/rootdir/ueventd.mt6735.rc:$(TARGET_OUT)/ueventd.mt6735.rc

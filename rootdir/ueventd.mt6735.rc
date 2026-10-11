@@ -27,6 +27,11 @@
 # BT
 /dev/stpbt                0660   bluetooth  net_bt_stack
 
+# nodes previously mknod'ed in init.mt6735.rc (mknod removed from init in A11)
+/dev/Vcodec               c 160 0  0660   media    system
+/dev/fm                   c 193 0  0660   media    media
+/dev/devmap               c 196 0  0440   root     system
+
 # GPS
 /dev/stpgps               0660   gps        gps
 /dev/gps                  0660   gps        system

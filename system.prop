@@ -115,8 +115,13 @@ persist.sys.root_access=0
 # Rotation
 ro.sf.hwrotation=0
 
-# SELinux
-ro.boot.selinux=disable
+# SELinux (forced permissive via kernel cmdline CONFIG_CMDLINE)
+
+# Logpersist: capture full logcat to /data/misc/logd across boot loops
+persist.logd.logpersistd=logcatd
+persist.logd.logpersistd.buffer=all
+persist.logd.logpersistd.size=64
+logd.logpersistd.enable=true
 
 # temporary enables NAV bar (soft keys)
 qemu.hw.mainkeys=1

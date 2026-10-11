@@ -21,8 +21,8 @@ on post-fs-data
     # jijin.wang restorecon /persist to set SEPolicy label.
     restorecon /persist
     # lenovo sw zhangpei5 20170223 save log in /persist/simlock
-    mkdir /persist/simlock 0775 system mot_tcmd
-    chown radio mot_tcmd /persist/simlock
+    mkdir /persist/simlock 0775 system system
+    chown radio system /persist/simlock
     chmod 0775 /persist/simlock
 
     #restore necessary files into data partition
@@ -99,11 +99,11 @@ on post-fs-data
 
 #add by yangchao for simcard
     chmod 0664 /sys/devices/simcheck/sim_check
-    chmod system system /sys/devices/simcheck/sim_check
+    chown system system /sys/devices/simcheck/sim_check
 #add by yangchao for simcard
 
     chmod 0664 /proc/mtk_battery_cmd/current_cmd
-    chmod system system /proc/mtk_battery_cmd/current_cmd
+    chown system system /proc/mtk_battery_cmd/current_cmd
 
 #Camera
     chmod 0660 /dev/MAINAF
@@ -219,7 +219,7 @@ service fingerprintd /system/bin/fingerprintd
 	user system
 # Lct add end
 
-on early_property:ro.build.type=eng
+on property:ro.build.type=eng
 start atci_service
 start atcid-daemon-e
 

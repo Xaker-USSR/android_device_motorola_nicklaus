@@ -1,0 +1,14 @@
+cc_library_static {
+    name: "libinit_nicklaus",
+    recovery_available: true,
+    bootstrap: true,
+    cppflags: ["-DANDROID_TARGET=\"mt6737m\""],
+    srcs: ["init_nicklaus.cpp"],
+    cflags: ["-Wno-unused-function"],
+    local_include_dirs: ["."],
+    include_dirs: ["system/core/init"],
+    export_include_dirs: ["."],
+    header_libs: ["libbase_headers"],
+    static_libs: ["libbase"],
+    visibility: ["//system/core/init"],
+}

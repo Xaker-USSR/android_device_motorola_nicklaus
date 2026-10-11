@@ -16,6 +16,11 @@
 # Inherit from hardware-specific part of the product configuration
 $(call inherit-product, $(LOCAL_PATH)/device.mk)
 
+# Disable ADB authentication on this userdebug build (lineage common.mk adds
+# ro.adb.secure=1 otherwise; the device can't reach the authorization dialog
+# during bringup because the UI never starts).
+WITH_ADB_INSECURE := true
+
 # Inherit some common lineageos stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 

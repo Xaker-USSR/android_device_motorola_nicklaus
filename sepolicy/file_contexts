@@ -4,3 +4,8 @@
 # aka.jiang add for fingerprint ET3XX 20160308
 /system/bin/etsd  u:object_r:etsd_exec:s0
 /dev/esfp0       u:object_r:etsd_data_file:s0
+
+# Root ramdisk scripts (needed for system-as-root staging of system.img)
+/enableswap\.sh  u:object_r:enableswap_exec:s0
+/disableswap\.sh u:object_r:disableswap_exec:s0
+/bootlog\.sh     u:object_r:rootfs:s0

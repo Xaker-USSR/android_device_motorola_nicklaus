@@ -23,7 +23,7 @@ TARGET_BOOTLOADER_BOARD_NAME := mt6737m
 
 # Architecture
 TARGET_ARCH := arm
-TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
 TARGET_CPU_VARIANT := cortex-a53
@@ -49,13 +49,14 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_RAMDISK_OFFSET := 0x04000000
 BOARD_TAGS_OFFSET := 0xE000000
 TARGET_KERNEL_ARCH := arm
-BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,32N2 androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,32N2 androidboot.selinux=permissive androidboot.hardware=mt6735
 BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_MKBOOTIMG_ARGS := --kernel_offset $(BOARD_KERNEL_OFFSET) --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_TAGS_OFFSET)
 
 # Linker
-LINKER_FORCED_SHIM_LIBS := /system/lib/libnetutils.so|libshim_ifc.so
-LINKER_FORCED_SHIM_LIBS += /system/lib/libgui.so|libshim_gui.so
+TARGET_LD_SHIM_LIBS := /system/lib/libnetutils.so|libshim_ifc.so
+TARGET_LD_SHIM_LIBS += /system/lib/libgui.so|libshim_gui.so
+TARGET_LD_SHIM_LIBS += /vendor/lib/egl/libGLES_mali.so|libshim_aeabi.so
 
 # Init
 TARGET_INIT_VENDOR_LIB := libinit_nicklaus
@@ -74,6 +75,7 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.mt6735
 
 # SELinux
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
+SELINUX_IGNORE_NEVERALLOWS := true
 
 # System Properties
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop

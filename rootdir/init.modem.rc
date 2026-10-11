@@ -95,7 +95,6 @@ service ril-daemon-mtkmd2 /vendor/bin/mtkrildmd2
     socket rild-vsim-md2 stream 660 root radio
     socket rild-mal-md2 stream 660 radio system
     socket rild-mal-at-md2 stream 660 radio system
-    socket rild-vsim-md2 stream 660 root radio
     user root
     group radio cache inet misc audio sdcard_r sdcard_rw log system
     disabled
