@@ -77,6 +77,9 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.mt6735
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
 SELINUX_IGNORE_NEVERALLOWS := true
 
+# VINTF manifest fragments
+DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest_graphics.xml
+
 # System Properties
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
 

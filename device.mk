@@ -28,6 +28,10 @@ DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 PRODUCT_AAPT_CONFIG := normal xhdpi xxhdpi
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 
+# Binder (vndservicemanager serves /dev/vndbinder; vendor HIDL HALs need it)
+PRODUCT_PACKAGES += \
+    vndservicemanager
+
 # FMRadio
 PRODUCT_PACKAGES += \
     libfmjni \
@@ -35,9 +39,19 @@ PRODUCT_PACKAGES += \
     
 # Lights
 PRODUCT_PACKAGES += \
-    lights.mt6737m
+    lights.mt6737m \
+    android.hardware.light@2.0-service \
+    android.hardware.light@2.0-impl
 
-# Audio
+# Audio (HIDL passthrough service wrapping the legacy MTK primary HAL)
+PRODUCT_PACKAGES += \
+    android.hardware.audio.service \
+    android.hardware.audio@6.0-impl \
+    android.hardware.audio.effect@6.0-impl \
+    audio.primary.default \
+    android.hardware.keymaster@3.0-service \
+    android.hardware.keymaster@3.0-impl
+
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,${LOCAL_PATH}/configs/audio,system/vendor/etc)
 
@@ -101,6 +115,28 @@ PRODUCT_COPY_FILES += \
 
 # Call hwui memory config - Now loaded from libinit_nicklaus
 #$(call inherit-product-if-exists, frameworks/native/build/phone-xxhdpi-2048-hwui-memory.mk)
+
+# Graphics (HIDL passthrough: mapper@2.0 backed by legacy gralloc, composer@2.1
+# auto-adapted from HWC1 blob via HWC2On1Adapter)
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.allocator@2.0-service \
+    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.mapper@2.0-impl
+
+# Health HAL (A11 BatteryService requires IHealth; generic sysfs impl)
+PRODUCT_PACKAGES += \
+    android.hardware.health@2.1-service \
+    android.hardware.health@2.1-impl
+
+# Shim for MTK gralloc/HWC blobs (missing AOSP-only symbols)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/libaosp_compat.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libaosp_compat.so \
+    $(LOCAL_PATH)/prebuilt/libaosp_compat.so:$(TARGET_COPY_OUT_SYSTEM)/vendor/lib/libaosp_compat.so
+
+# logd drops kernel/auditd logs (old kernel ring spam); restore logcat
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init/logd_compat.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/logd_compat.rc
 
 # Common stuff
 $(call inherit-product, device/mediatek/common/common.mk)
