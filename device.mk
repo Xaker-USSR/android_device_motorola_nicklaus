@@ -140,6 +140,18 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.audio.primary=mt6737m
 
+# Camera: legacy MTK HAL1 blob (camera.mt6737m.so) behind the A11 HIDL
+# legacy camera provider (2.4, instance legacy/0)
+PRODUCT_PACKAGES += \
+    android.hardware.camera.provider@2.4-service \
+    android.hardware.camera.provider@2.4-impl \
+    android.hardware.camera.provider@2.4-legacy \
+    libshim_camera \
+    Camera2
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hardware.camera=mt6737m
+
 # Shim for MTK gralloc/HWC blobs (missing AOSP-only symbols)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/libaosp_compat.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libaosp_compat.so \

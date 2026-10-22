@@ -60,6 +60,12 @@ TARGET_LD_SHIM_LIBS += /vendor/lib/egl/libGLES_mali.so|libshim_aeabi.so
 TARGET_LD_SHIM_LIBS += /vendor/lib/libaudiocomponentengine.so|libutilscallstack.so
 TARGET_LD_SHIM_LIBS += /vendor/lib/libcam_utils.so|libutilscallstack.so
 TARGET_LD_SHIM_LIBS += /vendor/lib/libcam.utils.so|libutilscallstack.so
+# A7 camera blobs: GraphicBuffer 2-arg lock (libaosp_compat), A7 GraphicBuffer
+# ctor/unlock + removed CameraParameters keys (libshim_camera)
+TARGET_LD_SHIM_LIBS += /vendor/lib/hw/camera.mt6737m.so|libaosp_compat.so
+TARGET_LD_SHIM_LIBS += /vendor/lib/hw/camera.mt6737m.so|libshim_camera.so
+# A11 moved the Sensor* overloads (used by libcam.utils.sensorlistener) to libsensor.so
+TARGET_LD_SHIM_LIBS += /vendor/lib/hw/camera.mt6737m.so|libsensor.so
 
 # Init
 TARGET_INIT_VENDOR_LIB := libinit_nicklaus
