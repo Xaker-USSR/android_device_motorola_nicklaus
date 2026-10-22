@@ -57,6 +57,9 @@ BOARD_MKBOOTIMG_ARGS := --kernel_offset $(BOARD_KERNEL_OFFSET) --ramdisk_offset 
 TARGET_LD_SHIM_LIBS := /system/lib/libnetutils.so|libshim_ifc.so
 TARGET_LD_SHIM_LIBS += /system/lib/libgui.so|libshim_gui.so
 TARGET_LD_SHIM_LIBS += /vendor/lib/egl/libGLES_mali.so|libshim_aeabi.so
+TARGET_LD_SHIM_LIBS += /vendor/lib/libaudiocomponentengine.so|libutilscallstack.so
+TARGET_LD_SHIM_LIBS += /vendor/lib/libcam_utils.so|libutilscallstack.so
+TARGET_LD_SHIM_LIBS += /vendor/lib/libcam.utils.so|libutilscallstack.so
 
 # Init
 TARGET_INIT_VENDOR_LIB := libinit_nicklaus
@@ -79,6 +82,12 @@ SELINUX_IGNORE_NEVERALLOWS := true
 
 # VINTF manifest fragments
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest_graphics.xml
+
+# Wi-Fi (MediaTek CONSYS via /dev/wmtWifi)
+BOARD_WLAN_DEVICE := MediaTek
+WIFI_DRIVER_STATE_CTRL_PARAM := "/dev/wmtWifi"
+WIFI_DRIVER_STATE_ON := "STA"
+WIFI_DRIVER_STATE_OFF := "0"
 
 # System Properties
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop

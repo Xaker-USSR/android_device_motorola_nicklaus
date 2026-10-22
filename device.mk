@@ -129,6 +129,17 @@ PRODUCT_PACKAGES += \
     android.hardware.health@2.1-service \
     android.hardware.health@2.1-impl
 
+# Wi-Fi HAL (HIDL 1.4 service wrapping libwifi-hal + mt66xx vendor table)
+PRODUCT_PACKAGES += \
+    android.hardware.wifi@1.0-service
+
+# Install the AOSP HIDL supplicant service rc (unified wpa_supplicant, Android 11)
+WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
+
+# Legacy MTK audio HAL (loaded as audio.primary.<ro.hardware.audio.primary>)
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hardware.audio.primary=mt6737m
+
 # Shim for MTK gralloc/HWC blobs (missing AOSP-only symbols)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/libaosp_compat.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libaosp_compat.so \
