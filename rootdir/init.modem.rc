@@ -57,7 +57,7 @@ service muxreport-daemon /vendor/bin/muxreport
     disabled
     oneshot
 
-service ril-daemon-mtk /vendor/bin/mtkrild
+service ril-daemon-mtk /vendor/bin/hw/rild
     class core
     socket mrild stream 660 root radio
     socket mrild2 stream 660 root radio
@@ -81,8 +81,8 @@ service ril-daemon-mtk /vendor/bin/mtkrild
     socket sap_uim_socket4 stream 660 radio radio
     user root
     group radio cache inet misc audio sdcard_r sdcard_rw log system
+    setenv LD_PRELOAD /vendor/lib/libril.so
     disabled
-    oneshot
 
 service ril-daemon-mtkmd2 /vendor/bin/mtkrildmd2
     class core
