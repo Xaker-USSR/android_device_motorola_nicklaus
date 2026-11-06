@@ -59,6 +59,8 @@ service muxreport-daemon /vendor/bin/muxreport
 
 service ril-daemon-mtk /vendor/bin/mtkrild
     class core
+    socket mrild stream 660 root radio
+    socket mrild2 stream 660 root radio
     socket rild stream 660 root radio
     socket rild2 stream 660 root radio
     socket rild3 stream 660 root radio

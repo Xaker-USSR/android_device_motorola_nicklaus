@@ -98,3 +98,6 @@ WIFI_DRIVER_STATE_OFF := "0"
 # System Properties
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
 
+# RIL: MTK modem exposes two SIM slots; register IRadio slot1 + slot2
+SIM_COUNT := 2
+
