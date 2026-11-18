@@ -56,9 +56,19 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,${LOCAL_PATH}/configs/audio,system/vendor/etc)
 
 # Bluetooth
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth@1.0-service \
+    android.hardware.bluetooth@1.0-impl
+
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/bluetooth/bdaddr:system/etc/bluetooth/bdaddr \
     $(LOCAL_PATH)/configs/bluetooth/bt_stack.conf.debug:system/etc/bluetooth/bt_stack.conf.debug \
     $(LOCAL_PATH)/configs/bluetooth/bt_stack.conf.sqc:system/etc/bluetooth/bt_stack.conf.sqc
+
+# Sensors (legacy MTK HAL1 sensors.mt6737m.so behind the A11 HIDL wrapper)
+PRODUCT_PACKAGES += \
+    android.hardware.sensors@1.0-service \
+    android.hardware.sensors@1.0-impl
 
 # Fingerprint
 PRODUCT_PACKAGES += \
@@ -181,4 +191,4 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/init.mt6735.power.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.mt6735.power.rc \
     $(LOCAL_PATH)/rootdir/init.connectivity.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.connectivity.rc \
     $(LOCAL_PATH)/rootdir/init.microtrust.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.microtrust.rc \
-    $(LOCAL_PATH)/rootdir/ueventd.mt6735.rc:$(TARGET_OUT)/ueventd.mt6735.rc
+    $(LOCAL_PATH)/rootdir/ueventd.mt6735.rc:$(TARGET_OUT)/ueventd.mt6735.rc \
