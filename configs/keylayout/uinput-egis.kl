@@ -17,8 +17,9 @@
 #key 619   FPS_ONENAV_XMINUS
 #key 620   FPS_ONENAV_YPLUS
 #key 621   FPS_ONENAV_YMINUS
-# Mod:
-key 616   HOME
-key 617   APP_SWITCH
-key 618   MENU
-key 619   BACK
+# Mod (DISABLED: these navigate away from the biometric UI when the user
+# touches the fingerprint sensor in the home button):
+#key 616   HOME
+#key 617   APP_SWITCH
+#key 618   MENU
+#key 619   BACK

@@ -74,6 +74,9 @@ service mnld /vendor/bin/mnld
     user gps
     group gps inet misc sdcard_rw sdcard_r media_rw system radio
     socket mnld stream 660 gps system
+    # libmnl.so (A7) destroys a mutex twice on GNSS stop; A7 libc tolerated it,
+    # A11 bionic FORTIFY-aborts. Shim makes the second destroy a no-op.
+    setenv LD_PRELOAD /vendor/lib/libmnl_a7compat.so
 
 service MPED /vendor/bin/MPED
     class main

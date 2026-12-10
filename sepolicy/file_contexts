@@ -5,6 +5,9 @@
 /system/bin/etsd  u:object_r:etsd_exec:s0
 /dev/esfp0       u:object_r:etsd_data_file:s0
 
+# Legacy sensors HAL cwd wrapper (must run in hal_sensors_default)
+/vendor/bin/hw/sensors-hal-wrapper u:object_r:hal_sensors_default_exec:s0
+
 # Root ramdisk scripts (needed for system-as-root staging of system.img)
 /enableswap\.sh  u:object_r:enableswap_exec:s0
 /disableswap\.sh u:object_r:disableswap_exec:s0

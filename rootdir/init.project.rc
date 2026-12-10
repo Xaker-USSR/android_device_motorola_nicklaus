@@ -214,9 +214,10 @@ service etsd /system/bin/etsd
 	group system
 	class late_start
 
-service fingerprintd /system/bin/fingerprintd
-	class late_start
-	user system
+# A7 fingerprintd is not shipped; A11 uses the HIDL 2.1 fingerprint service.
+#service fingerprintd /system/bin/fingerprintd
+#	class late_start
+#	user system
 # Lct add end
 
 on property:ro.build.type=eng

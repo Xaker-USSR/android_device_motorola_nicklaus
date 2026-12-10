@@ -1,0 +1,26 @@
+# nicklaus: silence non-fatal AVC spam seen on every boot/screen transition.
+# These are MTK-specific nodes/domains that AOSP policy does not know about.
+# SELinux stays Permissive; these allows only reduce log noise (no behavior
+# change) and prepare the policy for a future enforcing attempt.
+
+# MTK GED (/proc/ged) ioctls from SystemUI and the graphics composer HAL.
+allow platform_app proc_ged:file { open read write ioctl getattr };
+allow hal_graphics_composer_default proc_ged:file { open read write ioctl getattr };
+
+# MTK graphics HAL reads /proc/m4u with fopen()/fread() at startup; if the
+# open is denied (Enforcing) it calls fread(NULL) and aborts.
+allow hal_graphics_composer_default proc:file r_file_perms;
+# The same HAL opens /dev/vndbinder directly.
+allow hal_graphics_composer_default vndbinder_device:chr_file rw_file_perms;
+
+# MTK keymaster TA device (errno=13 under Enforcing breaks keystore).
+allow hal_keymaster_default ut_keymaster_device:chr_file rw_file_perms;
+
+# MTK fuel gauge calibration log node.
+allow fuelgauged sysfs:file { read open getattr };
+
+# Health HAL reads the battery sysfs nodes.
+allow hal_health_default sysfs:file { read open getattr };
+
+# NOTE: storaged is a system-only domain, not visible from vendor policy here,
+# so its sysfs stat denial cannot be silenced from this file. Harmless.

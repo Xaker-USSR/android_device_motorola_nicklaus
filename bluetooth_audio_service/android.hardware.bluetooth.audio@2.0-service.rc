@@ -1,0 +1,4 @@
+service vendor.bluetooth-audio-2-0 /vendor/bin/hw/android.hardware.bluetooth.audio@2.0-service
+    class hal
+    user bluetooth
+    group bluetooth

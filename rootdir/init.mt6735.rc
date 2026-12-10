@@ -769,14 +769,18 @@ on boot
     setprop net.tcp.buffersize.edge    4093,26280,35040,4096,16384,35040
     setprop net.tcp.buffersize.gprs    4092,8760,11680,4096,8760,11680
 
-# Update the second boot logo
-service bootlogoupdater /vendor/bin/boot_logo_updater
-    class core
-    oneshot
+# boot_logo_updater removed: the Android 7 prebuilt crashes on Android 11
+# (missing SurfaceComposerClient::getBuiltInDisplay) and updating the second
+# boot logo is cosmetic. Offline charging now uses the AOSP charger (below).
+#service bootlogoupdater /vendor/bin/boot_logo_updater
+#    class core
+#    oneshot
 
-# start ged_srv
-on property:sys.boot_completed=1
-    start ged_srv
+# ged_srv disabled: Android 7 libged.so is ABI-incompatible with the kernel
+# GED driver and SIGSEGVs at boot. GPU DVFS is handled by the kernel GED driver;
+# the userspace daemon is not required for rendering.
+#on property:sys.boot_completed=1
+#    start ged_srv
 
 service ged_srv /vendor/bin/ged_srv
     class core
@@ -908,6 +912,7 @@ service agpsd /vendor/bin/mtk_agpsd
     socket agpsd3 stream 660 gps inet
     user gps
     group gps radio inet sdcard_r sdcard_rw misc system
+    setenv LD_PRELOAD "/vendor/lib/agps/libssl.so /vendor/lib/agps/libcrypto.so"
 
 service slpd /vendor/bin/slpd
     class main
@@ -1104,7 +1109,17 @@ service charge_only_mode /system/bin/charge_only_mode
      group graphics system input
      disabled
 
+# MTK kpoc_charger disabled: the Android 7 prebuilt draws through
+# libshowlogo/SurfaceFlinger, which does not exist in charger boot mode on
+# Android 11. The AOSP charger below provides the offline-charging UI.
 service kpoc_charger /vendor/bin/kpoc_charger
+    class charger
+    disabled
+
+# AOSP offline charging UI (minui/framebuffer). Started by "on charger" ->
+# class_start charger; the health HAL is in the same class ("class hal charger")
+# and supplies battery data. Long-press power boots Android normally.
+service charger /system/bin/charger
     class charger
 
 ###########add for 3Gdongle
@@ -1200,8 +1215,21 @@ service vtservice /vendor/bin/vtservice
     group system camera graphics inet net_admin net_raw media sdcard_rw radio sdcard_r media_rw
     ioprio rt 4    
     
-service mediacodec /system/bin/mediacodec
-    class main
-    user mediacodec
-    group media system audio camera inet net_bt net_bt_admin net_bw_acct drmrpc mediadrm sdcard_r media_rw sdcard_rw
-    ioprio rt 4
+# A7 /system/bin/mediacodec is obsolete on A11 (needs A7 libmediacodecservice.so;
+# A11 uses android.hardware.media.omx@1.0-service + mediaswcodec instead).
+#service mediacodec /system/bin/mediacodec
+#    class main
+#    user mediacodec
+#    group media system audio camera inet net_bt net_bt_admin net_bw_acct drmrpc mediadrm sdcard_r media_rw sdcard_rw
+#    ioprio rt 4
+
+# MTK HPS (hotplug) defaults to num_base_perf_serv=1 and keeps only CPU0
+# online -> the whole UI runs on a single A53 core and stutters (84% janky
+# frames, 50th pct 32ms). Disable HPS and bring all 4 cores online; the
+# interactive cpufreq governor still scales each core adaptively
+# (221MHz idle .. 1.248GHz on load), so this is not a "pin to max" hack.
+on boot
+    write /proc/hps/enabled 0
+    write /sys/devices/system/cpu/cpu1/online 1
+    write /sys/devices/system/cpu/cpu2/online 1
+    write /sys/devices/system/cpu/cpu3/online 1

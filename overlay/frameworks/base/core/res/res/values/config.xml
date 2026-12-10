@@ -27,6 +27,10 @@
         timeout expires.  May be less than the minimum allowed brightness setting
         that can be set by the user. -->
     <integer name="config_screenBrightnessDim">10</integer>
+
+    <!-- Enables adaptive brightness (ambient light sensor) in Settings, SystemUI
+        and DisplayPowerController. The MTK light sensor reports TYPE_LIGHT. -->
+    <bool name="config_automatic_brightness_available">true</bool>
 	
     <!-- Default color for notification LED is green. -->
     <color name="config_defaultNotificationColor">#ff00ff00</color>
@@ -91,5 +95,10 @@
     <!-- Operating volatage for bluetooth controller. 0 by default -->    
     <!-- <integer name="config_bluetooth_operating_voltage_mv">0</integer> -->
     <integer name="config_bluetooth_operating_voltage_mv">3300</integer>	
+
+    <!-- No working hardware nav keys on this device: show the on-screen nav bar -->
+    <bool name="config_showNavigationBar">true</bool>
+    <!-- Disable auto-rotation listener: sensors HAL is unreliable and blocks boot -->
+    <bool name="config_supportAutoRotation">false</bool>
 
 </resources>

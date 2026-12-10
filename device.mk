@@ -50,7 +50,9 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@6.0-impl \
     audio.primary.default \
     android.hardware.keymaster@3.0-service \
-    android.hardware.keymaster@3.0-impl
+    android.hardware.keymaster@3.0-impl \
+    android.hardware.gatekeeper@1.0-service \
+    android.hardware.gatekeeper@1.0-impl
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,${LOCAL_PATH}/configs/audio,system/vendor/etc)
@@ -68,11 +70,23 @@ PRODUCT_COPY_FILES += \
 # Sensors (legacy MTK HAL1 sensors.mt6737m.so behind the A11 HIDL wrapper)
 PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0-service \
+    sensors-hal-wrapper \
     android.hardware.sensors@1.0-impl
 
-# Fingerprint
+# Vibrator (generic sysfs legacy HAL -> /sys/class/timed_output/vibrator/enable)
 PRODUCT_PACKAGES += \
-    fingerprintd
+    android.hardware.vibrator@1.0-service \
+    android.hardware.vibrator@1.0-impl \
+    vibrator.default
+
+# GNSS (legacy MTK gps.mt6737m.so behind the AOSP GNSS 1.0 legacy wrapper)
+PRODUCT_PACKAGES += \
+    android.hardware.gnss@1.0-service \
+    android.hardware.gnss@1.0-impl
+
+# Fingerprint (A11 HIDL 2.1 service wrapping the legacy EgisTec A7 HAL)
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint@2.1-service
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:system/etc/permissions/android.hardware.fingerprint.xml
@@ -159,6 +173,11 @@ PRODUCT_PACKAGES += \
     libshim_camera \
     Camera2
 
+# A7 libc compat for mnld (double pthread_mutex_destroy in libmnl.so on GPS
+# session stop; A11 bionic FORTIFY-aborts the process, A7 libc did not)
+PRODUCT_PACKAGES += \
+    libmnl_a7compat
+
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.camera=mt6737m
 
@@ -170,6 +189,28 @@ PRODUCT_COPY_FILES += \
 # logd drops kernel/auditd logs (old kernel ring spam); restore logcat
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/logd_compat.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/logd_compat.rc
+# NOTE: boot-time SELinux Enforcing is PARKED here (breaks zygote/installd/
+# audio_policy startup). Keep the AVC-silencing allow rules only. Live
+# `setenforce 1` after boot is safe but not persistent.
+# NOTE: configs/init/bootlog.rc was a temporary boot-hang debug aid. It wrote
+# /data/misc/bootlog.txt continuously (~229 MB) until boot_completed; removed.
+
+# A11 minijail policies lack statfs64; A7 libselinux calls it during linker init
+# -> media.swcodec SIGABRT on video playback. Vendor policies extend the AOSP ones.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/seccomp/mediaswcodec.policy:$(TARGET_COPY_OUT_SYSTEM)/vendor/etc/seccomp_policy/mediaswcodec.policy \
+    $(LOCAL_PATH)/configs/seccomp/mediaextractor.policy:$(TARGET_COPY_OUT_SYSTEM)/vendor/etc/seccomp_policy/mediaextractor.policy
+
+# Bluetooth A2DP audio: Bluedroid needs IBluetoothAudioProvidersFactory and
+# AudioPolicyManager needs the bluetooth module policy to open the A2DP output.
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth.audio@2.0-service \
+    android.hardware.bluetooth.audio@2.0-impl \
+    audio.a2dp.default
+
+PRODUCT_COPY_FILES += \
+    frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration.xml:$(TARGET_COPY_OUT_SYSTEM)/vendor/etc/bluetooth_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration.xml:$(TARGET_COPY_OUT_SYSTEM)/vendor/etc/a2dp_audio_policy_configuration.xml
 
 # Common stuff
 $(call inherit-product, device/mediatek/common/common.mk)
