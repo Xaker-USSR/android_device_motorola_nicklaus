@@ -8,6 +8,9 @@
 # Legacy sensors HAL cwd wrapper (must run in hal_sensors_default)
 /vendor/bin/hw/sensors-hal-wrapper u:object_r:hal_sensors_default_exec:s0
 
+# EXPERIMENT (exp-ims-volte): native IMS probe executable
+/vendor/bin/ims_native_probe u:object_r:vendor_file:s0
+
 # Root ramdisk scripts (needed for system-as-root staging of system.img)
 /enableswap\.sh  u:object_r:enableswap_exec:s0
 /disableswap\.sh u:object_r:disableswap_exec:s0

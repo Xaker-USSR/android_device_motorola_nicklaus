@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- EXPERIMENT (exp-ims-volte): PhoneGlobals only starts ImsResolver when
+         this feature is declared. -->
+    <feature name="android.hardware.telephony.ims" />
+</permissions>

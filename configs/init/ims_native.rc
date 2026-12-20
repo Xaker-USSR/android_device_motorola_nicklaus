@@ -1,0 +1,18 @@
+# EXPERIMENT (exp-ims-volte): load the vendored Android 7 MTK IMS native
+# libraries and see whether the modem attempts an IMS PDN registration.
+# Uses an isolated LD_LIBRARY_PATH so the stub libskia.so does not affect any
+# other vendor process.
+service ims_native /vendor/bin/ims_native_probe
+    class late_start
+    user system
+    group system radio inet net_raw
+    setenv LD_LIBRARY_PATH /vendor/lib/ims
+    setenv LD_PRELOAD /vendor/lib/ims/libaosp_ims_shim.so
+
+# SUPERSEDED by the Java IMS bootstrap below: instantiating the deodexed A7
+# com.mediatek.ims.ImsService sends TURN_ON_IMS through ImsRILAdapter itself.
+# service ims_ril_turnon /vendor/bin/ims_ril_turnon
+#     class late_start
+#     user radio
+#     group radio
+#     oneshot

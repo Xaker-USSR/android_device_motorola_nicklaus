@@ -1,0 +1,2 @@
+# VoWiFi (ePDG/IPsec) disabled for bringup: the stock ipsec_mon needs
+# ifc_set_ipsec_forward, which is absent in our A11 vendor tree.

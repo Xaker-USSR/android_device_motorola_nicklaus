@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<carrier_config_list>
+    <carrier_config>
+        <!-- EXPERIMENT (exp-ims-volte): ask the framework to provision IMS -->
+        <boolean name="carrier_volte_available_bool" value="true" />
+        <boolean name="carrier_volte_provisioned_bool" value="true" />
+        <boolean name="carrier_vt_available_bool" value="true" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <string name="config_ims_mmtel_package_override_string" value="org.nicklaus.ims" />
+    </carrier_config>
+</carrier_config_list>

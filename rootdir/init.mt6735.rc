@@ -1205,31 +1205,5 @@ service program_binary /vendor/bin/program_binary_service
     group graphics
     oneshot
 
-service vtservice /vendor/bin/vtservice
-    class main
-    socket soc_vt_tcv dgram 660 radio system
-    socket soc_vt_stk dgram 660 radio system
-    socket soc_vt_svc dgram 660 radio system
-    socket volte_vt stream 660 root system
-    user system
-    group system camera graphics inet net_admin net_raw media sdcard_rw radio sdcard_r media_rw
-    ioprio rt 4    
-    
-# A7 /system/bin/mediacodec is obsolete on A11 (needs A7 libmediacodecservice.so;
-# A11 uses android.hardware.media.omx@1.0-service + mediaswcodec instead).
-#service mediacodec /system/bin/mediacodec
-#    class main
-#    user mediacodec
-#    group media system audio camera inet net_bt net_bt_admin net_bw_acct drmrpc mediadrm sdcard_r media_rw sdcard_rw
-#    ioprio rt 4
+# vtservice disabled for bringup: libvtmal.so needs A7 libmedia symbols
 
-# MTK HPS (hotplug) defaults to num_base_perf_serv=1 and keeps only CPU0
-# online -> the whole UI runs on a single A53 core and stutters (84% janky
-# frames, 50th pct 32ms). Disable HPS and bring all 4 cores online; the
-# interactive cpufreq governor still scales each core adaptively
-# (221MHz idle .. 1.248GHz on load), so this is not a "pin to max" hack.
-on boot
-    write /proc/hps/enabled 0
-    write /sys/devices/system/cpu/cpu1/online 1
-    write /sys/devices/system/cpu/cpu2/online 1
-    write /sys/devices/system/cpu/cpu3/online 1

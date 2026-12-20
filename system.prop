@@ -174,3 +174,12 @@ persist.bluetooth.bluetooth_audio_hal.disabled=true
 
 # Fresh builds: sensor HAL fails to register and blocks boot; disable it
 ro.nicklaus.no_sensors=1
+
+# EXPERIMENT (exp-ims-volte): stock A7 MediaTek IMS/VoLTE switches.
+persist.mtk_ims_support=1
+persist.mtk_volte_support=1
+persist.mtk.volte.enable=1
+persist.mtk_epdg_support=1
+persist.mtk_dynamic_ims_switch=1
+ro.mtk_multiple_ims_support=1
+persist.chiptest.enable=0

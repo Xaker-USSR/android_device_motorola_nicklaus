@@ -1,0 +1,23 @@
+# MAL (Multimode Abstraction Layer) - stock A7 /vendor/etc/init/init.mal.rc
+# Adapted for A11: ril.mal is forced on at boot (persist.chiptest.enable is
+# unset on our build, so the stock trigger would never fire).
+on boot
+    setprop ril.mal 1
+
+on property:ril.mal=0
+    stop mal-daemon
+
+on property:ril.mal=1
+    start mal-daemon
+
+on property:ril.mal=2
+    stop mal-daemon
+
+service mal-daemon /vendor/bin/mtkmal
+    class core
+    socket mal-mfi stream 660 root radio
+    socket volte_imsm stream 660 root radio
+    user root
+    group radio cache inet misc log system wifi
+    setenv LD_LIBRARY_PATH /vendor/lib/ims
+    setenv LD_PRELOAD /vendor/lib/ims/libaosp_ims_shim.so

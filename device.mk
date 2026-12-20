@@ -208,6 +208,19 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth.audio@2.0-impl \
     audio.a2dp.default
 
+# EXPERIMENT (exp-ims-volte): native MTK IMS libs + bring-up probe.
+PRODUCT_PACKAGES += \
+    ims_native_probe \
+    ims_ril_turnon \
+    NicklausImsService \
+    NicklausImsBootstrap
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init/ims_native.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ims_native.rc \
+    $(LOCAL_PATH)/prebuilt/nicklaus_ims.dex:$(TARGET_COPY_OUT_SYSTEM)/framework/nicklaus_ims.dex \
+    $(LOCAL_PATH)/configs/permissions/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/android.hardware.telephony.ims.xml \
+    $(LOCAL_PATH)/configs/carrierconfig/carrier_config_mccmnc_250099.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/carrierconfig/carrier_config_mccmnc_250099.xml
+
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration.xml:$(TARGET_COPY_OUT_SYSTEM)/vendor/etc/bluetooth_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration.xml:$(TARGET_COPY_OUT_SYSTEM)/vendor/etc/a2dp_audio_policy_configuration.xml
@@ -232,4 +245,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/init.mt6735.power.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.mt6735.power.rc \
     $(LOCAL_PATH)/rootdir/init.connectivity.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.connectivity.rc \
     $(LOCAL_PATH)/rootdir/init.microtrust.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.microtrust.rc \
+    $(LOCAL_PATH)/rootdir/init.mal.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.mal.rc \
+    $(LOCAL_PATH)/rootdir/init.volte.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.volte.rc \
+    $(LOCAL_PATH)/rootdir/init.epdg.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.epdg.rc \
     $(LOCAL_PATH)/rootdir/ueventd.mt6735.rc:$(TARGET_OUT)/ueventd.mt6735.rc \
