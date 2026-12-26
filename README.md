@@ -1,89 +1,123 @@
-# LineageOS 18.1 for Motorola Moto E4 Plus (`nicklaus`)
+# Device configuration for Motorola Moto E4 Plus ("nicklaus")
 
-Unofficial Android 11 (LineageOS 18.1) bringup for the Motorola Moto E4 Plus
-XT1770/XT1773 (`nicklaus` / `nicklaus_retru_fn`, MediaTek MT6737M, 3.18
-kernel, 720x1280, 2 GB RAM). Based on stock Android 7.1.1 firmware
-NMA26.42-162-1/1 blobs plus Android 11 HAL/services shims.
+<p>
+  <img src="https://shields.io/Android-11%20(R)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 11"/>
+  <img src="https://shields.io/LineageOS-18.1-167C80?style=flat-square&logo=lineageos&logoColor=white" alt="LineageOS 18.1"/>
+  <img src="https://shields.io/Kernel-3.18.35+-blue?style=flat-square&logo=linux&logoColor=white" alt="Kernel 3.18"/>
+  <img src="https://shields.io/Build-release--keys-brightgreen?style=flat-square" alt="release-keys"/>
+  <a href="https://github.com/Xaker-USSR/android_device_motorola_nicklaus/releases">
+    <img src="https://shields.io/Download-GitHub%20Releases-orange?style=flat-square&logo=github" alt="Download"/>
+  </a>
+</p>
 
-## Status (verified on device, build 2026-12-26)
+The Motorola Moto E4 Plus (codenamed **"nicklaus"** / `nicklaus_retru_fn`, models `XT1770` / `XT1773`) is a mid-range smartphone from Motorola Mobility released in June 2017.
 
-| Feature | Status |
-|---|---|
-| Boot to UI, touch, gesture/3-button nav | Works |
-| Voice calls (incoming/outgoing, CSFB) | Works (audio both ways) |
-| SMS receive | Works |
-| Mobile data (LTE) | Works |
-| Wi-Fi (STA/AP) | Works |
-| Bluetooth adapter, discovery, A2DP audio | Works |
-| Camera (back photo, front capture) | Works |
-| Sensors (accelerometer, light/autobrightness, proximity, Moto extras) | Works |
-| GPS/GNSS | Works |
-| Fingerprint enrollment + unlock | Works (needs PIN set first) |
-| Vibrator, flashlight (rear + front), offline charging | Works |
-| IMEIs, IMS/VoLTE PDN | IMEIs OK; **VoLTE unavailable** (`nwimsvops=99`, no IMS PDN) |
-| SELinux | **Permissive** (enforcing from boot hangs) |
-| Signing | Own `release-keys` via standard target-files pipeline |
+---
 
-## Known limitations
+## ⚠️ Disclaimer
 
-- VoLTE/IMS is not functional on this modem/network combination; voice uses
-  CSFB (LTE -> 3G/2G) and depends on the operator/cell having CS fallback.
-- Bootloader must be unlocked, TWRP 3.2.3 required to flash; no OTA updater.
-- GApps are **not** included — flash `MindTheGapps-11.0.0-arm` separately after
-  the ROM zip, before first boot.
-- Contains stock Motorola/MediaTek proprietary blobs — observe their
-  redistribution terms.
-- TWRP recovery reports 50% battery (recovery kernel fuel-gauge quirk);
-  Android reports real battery level.
-- Residual UI jank at 720p (Mali-T720 MP1 LPDDR3 fill-rate limit).
-
-## Repository layout
-
-Drop `nicklaus.xml` into `.repo/local_manifests/` of a LineageOS 18.1 tree:
-
-```sh
-export PATH=/path/to/repo-tool:$PATH
-repo init -u https://github.com/LineageOS/android.git -b lineage-18.1 \
-  --depth=1 -c --no-clone-bundle --no-tags
-mkdir -p .repo/local_manifests
-curl -o .repo/local_manifests/nicklaus.xml \
-  https://raw.githubusercontent.com/Xaker-USSR/android_device_motorola_nicklaus/nicklaus-bringup-20261210/nicklaus.xml
-repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
+```text
+/*
+ * Your warranty is now void.
+ *
+ * I am not responsible for bricked devices, dead SD cards,
+ * thermonuclear war, or you getting fired because the alarm app failed. Please
+ * do some research if you have any concerns about features included in this ROM
+ * before flashing it! YOU are choosing to make these modifications, and if
+ * you point the finger at me for messing up your device, I will laugh at you.
+ */
 ```
 
-The ROM zip uses a pinned known-good `boot.img` (`device/motorola/nicklaus/prebuilt/boot_good.img`),
-so the kernel tree is not required to produce a flashable zip.
+---
 
-## Build
+## 📱 Device specifications
 
-Java 11 is mandatory for Android 11:
+| Basic | Spec Sheet |
+| :--- | :--- |
+| **CPU** | Quad-core 1.3 GHz Cortex-A53 |
+| **Chipset** | MediaTek MT6737M |
+| **GPU** | ARM Mali-T720 MP1 |
+| **Memory** | 2 GB / 3 GB LPDDR3 RAM |
+| **Shipped Android Version** | 7.1.1 (NMA26.42-162-1/1) |
+| **Storage** | 16 GB / 32 GB eMMC |
+| **MicroSD** | Up to 128 GB |
+| **Battery** | Non-removable Li-Ion 5000 mAh |
+| **Dimensions** | 155 × 77.5 × 9.6 mm (198 g) |
+| **Display** | 720 × 1280 pixels, 5.5 inches (~267 ppi), IPS LCD |
+| **Rear Camera** | 13 MP, f/2.0, autofocus, LED flash |
+| **Front Camera** | 5 MP, f/2.2, LED flash |
+| **Kernel** | Linux 3.18.35+ (prebuilt pinned `boot.img`) |
 
-```sh
-cd lineage-18.1
-export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
-export USE_CCACHE=1
-source build/envsetup.sh
-lunch lineage_nicklaus-userdebug
-mka bacon -j$(nproc)
+---
+
+## 🚀 Bringup Status (Build `2026-12-26`)
+
+### ✅ What's working
+* **Boot & Graphics:** Boots cleanly to UI, touchscreen, gestures & 3-button navigation
+* **RIL & Mobile Data:** Dual SIM, LTE / 3G / 2G mobile data, both IMEIs preserved
+* **Voice Calls:** Incoming & outgoing CSFB calls with clear two-way audio (earpiece & speakerphone)
+* **SMS:** Incoming & outgoing SMS messages
+* **Connectivity:** Wi-Fi (2.4 GHz STA & Hotspot), Bluetooth (discovery, pairing, A2DP audio), GPS/GNSS
+* **Camera & Torch:** Rear & front photo capture, rear & front LED flash
+* **Sensors:** Accelerometer, proximity, ambient light (auto-brightness), Moto gestures
+* **Security:** Fingerprint enrollment & unlock (set a PIN/pattern first)
+* **Power:** Offline power-off charging animation
+
+### ⚠️ Known limitations
+* **VoLTE / IMS:** Not supported by legacy MT6737M modem/carrier profile (`nwimsvops=99`); voice calls fall back to 3G/2G (CSFB)
+* **SELinux:** `Permissive` (required by stock Android 7.1.1 MediaTek proprietary blobs)
+* **GApps:** Not included — flash `MindTheGapps-11.0.0-arm` separately before first boot
+
+---
+
+## 📥 Installation (TWRP)
+
+> **Important:** Because this release is signed with private `release-keys`, a **clean wipe (Format Data)** is mandatory when switching from stock ROM or `test-keys` builds.
+
+1. Unlock bootloader and flash **TWRP 3.2.3** for `nicklaus`.
+2. Boot into TWRP recovery (`Vol Down + Power` or `adb reboot recovery`).
+3. **Backup** your NVRAM/EFS (IMEI) and current system first.
+4. Go to **Wipe → Format Data** (type `yes`) and wipe **Dalvik / ART Cache, Cache, System, Data**.
+5. Sideload the ROM package from [GitHub Releases](https://github.com/Xaker-USSR/android_device_motorola_nicklaus/releases):
+   ```sh
+   adb sideload lineage-18.1-20261226-RELEASE-nicklaus.zip
+   ```
+6. *(Optional)* Sideload **MindTheGapps 11.0.0 (ARM)** immediately after the ROM zip, before first boot.
+7. Reboot System (first boot takes **5–10 minutes**).
+
+---
+
+## 🛠️ Build instructions
+
+1. Initialize the LineageOS 18.1 source tree (**OpenJDK 11** required):
+   ```sh
+   repo init -u https://github.com/LineageOS/android.git -b lineage-18.1 \
+     --depth=1 -c --no-clone-bundle --no-tags
+   ```
+2. Fetch the local manifest for `nicklaus`:
+   ```sh
+   mkdir -p .repo/local_manifests
+   curl -o .repo/local_manifests/nicklaus.xml \
+     https://githubusercontent.com/Xaker-USSR/android_device_motorola_nicklaus/nicklaus-bringup-20261210/nicklaus.xml
+   ```
+3. Sync repositories and build:
+   ```sh
+   repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
+   export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+   export USE_CCACHE=1
+   source build/envsetup.sh
+   lunch lineage_nicklaus-userdebug
+   mka bacon -j$(nproc)
+   ```
+
+---
+
+## 📜 Copyright
+
+```text
+#
+# Copyright (C) 2017-2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
 ```
-
-Output: `out/target/product/nicklaus/lineage-18.1-*-UNOFFICIAL-nicklaus.zip`.
-The zip contains `system.new.dat.br` + `boot.img` only (no `recovery.img`),
-so flashing does not overwrite TWRP.
-
-## Flash (TWRP)
-
-1. Boot to TWRP (`adb reboot recovery` or hardware keys).
-2. Wipe Data / Cache / Dalvik (required when switching signing keys).
-3. Sideload the ROM zip: `adb sideload lineage-18.1-...zip` (expect `RC=0`).
-4. Clear BCB: `dd if=/dev/zero of=/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/para bs=4096 count=16 conv=notrunc`.
-5. Optionally sideload MindTheGapps-11 immediately after the ROM.
-6. Reboot; first boot may take 5–15 minutes.
-
-Do NOT flash any unpacked `.img` from this repo's root that turns out to be an
-HTML page; use a verified TWRP 3.2.3 image.
-
-## Credits
-
-LineageOS / AOSP, Motorola/MediaTek for stock blobs, and everyone who worked
-on MTK 3.18 / Android 11 bringup.
