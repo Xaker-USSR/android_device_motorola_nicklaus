@@ -1,12 +1,12 @@
 # Device configuration for Motorola Moto E4 Plus ("nicklaus")
 
 <p>
-  <img src="https://shields.io/Android-11%20(R)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 11"/>
-  <img src="https://shields.io/LineageOS-18.1-167C80?style=flat-square&logo=lineageos&logoColor=white" alt="LineageOS 18.1"/>
-  <img src="https://shields.io/Kernel-3.18.35+-blue?style=flat-square&logo=linux&logoColor=white" alt="Kernel 3.18"/>
-  <img src="https://shields.io/Build-release--keys-brightgreen?style=flat-square" alt="release-keys"/>
+  <img src="https://img.shields.io/badge/Android-11%20(R)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 11"/>
+  <img src="https://img.shields.io/badge/LineageOS-18.1-167C80?style=flat-square&logo=lineageos&logoColor=white" alt="LineageOS 18.1"/>
+  <img src="https://img.shields.io/badge/Kernel-3.18.35+-blue?style=flat-square&logo=linux&logoColor=white" alt="Kernel 3.18"/>
+  <img src="https://img.shields.io/badge/Build-release--keys-brightgreen?style=flat-square" alt="release-keys"/>
   <a href="https://github.com/Xaker-USSR/android_device_motorola_nicklaus/releases">
-    <img src="https://shields.io/Download-GitHub%20Releases-orange?style=flat-square&logo=github" alt="Download"/>
+    <img src="https://img.shields.io/badge/Download-GitHub%20Releases-orange?style=flat-square&logo=github" alt="Download"/>
   </a>
 </p>
 
