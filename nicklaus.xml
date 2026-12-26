@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local manifest for LineageOS 18.1 on Motorola Moto E4 Plus (nicklaus).
+     Place in .repo/local_manifests/ before `repo sync`. -->
+<manifest>
+  <remote name="xaker"
+          fetch="https://github.com/Xaker-USSR" />
+
+  <project path="device/motorola/nicklaus"
+           name="android_device_motorola_nicklaus"
+           remote="xaker" revision="nicklaus-bringup-20261210" />
+  <project path="vendor/motorola"
+           name="android_vendor_motorola_nicklaus"
+           remote="xaker" revision="nicklaus-bringup-20261210" />
+  <project path="hardware/ril"
+           name="android_hardware_ril"
+           remote="xaker" revision="nicklaus-bringup-20261210" />
+  <project path="hardware/interfaces"
+           name="android_hardware_interfaces"
+           remote="xaker" revision="nicklaus-bringup-20261210" />
+  <project path="packages/apps/NicklausImsService"
+           name="android_packages_apps_NicklausImsService"
+           remote="xaker" revision="nicklaus-bringup-20261210" />
+  <project path="packages/apps/NicklausImsBootstrap"
+           name="android_packages_apps_NicklausImsBootstrap"
+           remote="xaker" revision="nicklaus-bringup-20261210" />
+</manifest>
