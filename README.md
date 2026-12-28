@@ -146,6 +146,17 @@ GPLv2; built with the LineageOS 18.1 prebuilt toolchain
 
 ---
 
+## 🙏 Credits
+
+- LineageOS / AOSP — base sources and build system
+- TWRP (`mlm-games/twrp_motorola_nicklaus`) — recovery
+- Motorola / MediaTek — stock proprietary blobs and kernel base (`Klozz/android_kernel_motorola_nicklaus`)
+- `xaker_ussr` / Xaker-USSR — port, bringup, fixes and release packaging
+- AI assistants — used strictly as a development tool; all responsibility for the build
+  and its publication rests with the maintainer
+
+---
+
 ## 📜 Copyright
 
 ```text
