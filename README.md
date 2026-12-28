@@ -112,6 +112,34 @@ The Motorola Moto E4 Plus (codenamed **"nicklaus"** / `nicklaus_retru_fn`, model
 
 ---
 
+## 📦 Published repositories (branch `nicklaus-bringup-20261210`)
+
+All source trees used to build this ROM are published under
+`https://github.com/Xaker-USSR` and referenced by `nicklaus.xml`:
+
+1. https://github.com/Xaker-USSR/android_build (`build/make`)
+2. https://github.com/Xaker-USSR/android_device_mediatek_common (`device/mediatek/common`)
+3. https://github.com/Xaker-USSR/android_device_motorola_nicklaus (`device/motorola/nicklaus`)
+4. https://github.com/Xaker-USSR/android_frameworks_av (`frameworks/av`)
+5. https://github.com/Xaker-USSR/android_frameworks_base (`frameworks/base`)
+6. https://github.com/Xaker-USSR/android_frameworks_native (`frameworks/native`)
+7. https://github.com/Xaker-USSR/android_frameworks_opt_net_wifi (`frameworks/opt/net/wifi`)
+8. https://github.com/Xaker-USSR/android_frameworks_opt_telephony (`frameworks/opt/telephony`)
+9. https://github.com/Xaker-USSR/android_hardware_interfaces (`hardware/interfaces`)
+10. https://github.com/Xaker-USSR/android_hardware_libhardware (`hardware/libhardware`)
+11. https://github.com/Xaker-USSR/android_hardware_ril (`hardware/ril`)
+12. https://github.com/Xaker-USSR/android_kernel_motorola_nicklaus (`kernel/motorola/nicklaus`)
+13. https://github.com/Xaker-USSR/android_lineage-sdk (`lineage-sdk`)
+14. https://github.com/Xaker-USSR/android_packages_apps_Bluetooth (`packages/apps/Bluetooth`)
+15. https://github.com/Xaker-USSR/android_packages_apps_Camera2 (`packages/apps/Camera2`)
+16. https://github.com/Xaker-USSR/android_packages_apps_NicklausImsBootstrap (`packages/apps/NicklausImsBootstrap`)
+17. https://github.com/Xaker-USSR/android_packages_apps_NicklausImsService (`packages/apps/NicklausImsService`)
+18. https://github.com/Xaker-USSR/android_system_bt (`system/bt`)
+19. https://github.com/Xaker-USSR/android_system_sepolicy (`system/sepolicy`)
+20. https://github.com/Xaker-USSR/android_vendor_motorola_nicklaus (`vendor/motorola`)
+
+---
+
 ## 📜 Copyright
 
 ```text
