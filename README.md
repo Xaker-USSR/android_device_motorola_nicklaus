@@ -98,7 +98,7 @@ The Motorola Moto E4 Plus (codenamed **"nicklaus"** / `nicklaus_retru_fn`, model
    ```sh
    mkdir -p .repo/local_manifests
    curl -o .repo/local_manifests/nicklaus.xml \
-     https://githubusercontent.com/Xaker-USSR/android_device_motorola_nicklaus/nicklaus-bringup-20261210/nicklaus.xml
+     https://raw.githubusercontent.com/Xaker-USSR/android_device_motorola_nicklaus/nicklaus-bringup-20261210/nicklaus.xml
    ```
 3. Sync repositories and build:
    ```sh
@@ -137,6 +137,12 @@ All source trees used to build this ROM are published under
 18. https://github.com/Xaker-USSR/android_system_bt (`system/bt`)
 19. https://github.com/Xaker-USSR/android_system_sepolicy (`system/sepolicy`)
 20. https://github.com/Xaker-USSR/android_vendor_motorola_nicklaus (`vendor/motorola`)
+
+Kernel source for the shipped `boot.img`:
+https://github.com/Xaker-USSR/android_kernel_motorola_nicklaus
+(branch `nicklaus-bringup-20261210`, `arch/arm/configs/nicklaus_defconfig`,
+GPLv2; built with the LineageOS 18.1 prebuilt toolchain
+`prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9`).
 
 ---
 
